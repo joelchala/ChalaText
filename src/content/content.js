@@ -284,6 +284,12 @@
     }
   }
 
+  // Se lee al cargar: cuando hace falta mostrarlo, chrome.i18n ya no responde.
+  const RELOAD_MSG = msg(
+    "errReload",
+    "ChalaText se actualizó. Recarga esta página para seguir usándolo."
+  );
+
   let settings = {
     engine: "auto",
     provider: "gemini",
@@ -446,18 +452,20 @@
   }
 
   function captureSelectionContext() {
-    const activeEl = document.activeElement;
+    let activeEl = document.activeElement;
+    while (activeEl?.shadowRoot?.activeElement) activeEl = activeEl.shadowRoot.activeElement;
+    if (activeEl?.tagName === "INPUT" && activeEl.type === "password") return null;
     if (isTextInput(activeEl)) {
-      const start = activeEl.selectionStart ?? 0;
-      const end = activeEl.selectionEnd ?? 0;
-      const text = activeEl.value.slice(start, end);
+      // Sin los espacios de los extremos: el doble clic en Windows los incluye y el reemplazo los borraría.
+      const raw = activeEl.value.slice(activeEl.selectionStart ?? 0, activeEl.selectionEnd ?? 0);
+      const text = raw.trim();
+      const start = (activeEl.selectionStart ?? 0) + raw.length - raw.trimStart().length;
       if (text.replace(/\s+/g, "").length < 3) return null;
       const rect = activeEl.getBoundingClientRect();
       return {
         kind: "input",
         el: activeEl,
         start,
-        end,
         text,
         rect: {
           left: rect.left,
@@ -485,6 +493,7 @@
 
     return {
       kind: isEditable ? "contenteditable" : "static",
+      el: isEditable ? editableHost : null,
       range: isEditable ? range.cloneRange() : null,
       text,
       rect: {
@@ -591,12 +600,16 @@
     return SUPPORTED_LOCAL_LANGS.includes(guessed) ? guessed : "en";
   }
 
-  async function runWithLanguageModel(action, text, onProgress) {
+  function canUseLocal(availability, allowDownload) {
+    return availability === "available" || (allowDownload && availability !== "unavailable");
+  }
+
+  async function runWithLanguageModel(action, text, allowDownload, onProgress) {
     if (!("LanguageModel" in self)) return { fallback: true };
     let session = null;
     try {
       const availability = await self.LanguageModel.availability();
-      if (availability === "unavailable") return { fallback: true };
+      if (!canUseLocal(availability, allowDownload)) return { fallback: true };
       const instr = buildInstruction(action, settings.outputLanguage);
       session = await self.LanguageModel.create({
         initialPrompts: [{ role: "system", content: instr }],
@@ -621,7 +634,7 @@
     }
   }
 
-  async function localRun(action, text, onProgress) {
+  async function localRun(action, text, allowDownload, onProgress) {
     const lang = pickLocalLang(text);
     const outLang =
       settings.outputLanguage && settings.outputLanguage !== "auto"
@@ -635,7 +648,7 @@
           const avail = await self.Proofreader.availability({
             expectedInputLanguages: [lang]
           });
-          if (avail !== "unavailable") {
+          if (canUseLocal(avail, allowDownload)) {
             if (avail === "downloadable" || avail === "downloading") {
               onProgress?.(0);
             }
@@ -661,7 +674,7 @@
           }
         }
       }
-      return runWithLanguageModel(action, text, onProgress);
+      return runWithLanguageModel(action, text, allowDownload, onProgress);
     }
 
     // Acciones de tono / longitud via Rewriter API si no se exige un idioma ajeno a ["en","es","ja"]
@@ -674,7 +687,7 @@
       let rewriter = null;
       try {
         const avail = await self.Rewriter.availability();
-        if (avail !== "unavailable") {
+        if (canUseLocal(avail, allowDownload)) {
           if (avail === "downloadable" || avail === "downloading") {
             onProgress?.(0);
           }
@@ -719,7 +732,7 @@
       }
     }
 
-    return runWithLanguageModel(action, text, onProgress);
+    return runWithLanguageModel(action, text, allowDownload, onProgress);
   }
 
   async function runAction(action) {
@@ -752,7 +765,9 @@
     const mode = settings.engine || "auto";
 
     if (mode === "local" || mode === "auto") {
-      const localRes = await localRun(action, inputText, () => {
+      // Con una clave configurada, Automático no espera la descarga del modelo local (varios GB).
+      const allowDownload = mode === "local" || !settings.hasKey;
+      const localRes = await localRun(action, inputText, allowDownload, () => {
         if (seq === requestSeq) {
           setLoading(msg("statusDownloading", "Descargando modelo local…"));
         }
@@ -778,11 +793,16 @@
     }
 
     // Modo nube o respaldo desde automático
-    const cloudRes = await chrome.runtime.sendMessage({
-      type: "chalatext:cloud",
-      action,
-      text: inputText
-    });
+    let cloudRes;
+    try {
+      cloudRes = await chrome.runtime.sendMessage({
+        type: "chalatext:cloud",
+        action,
+        text: inputText
+      });
+    } catch {
+      if (!chrome.runtime?.id) cloudRes = { error: RELOAD_MSG };
+    }
     if (seq !== requestSeq) return;
 
     if (cloudRes?.ok) {
@@ -843,26 +863,86 @@
     }, 1200);
   }
 
-  function handleReplace() {
+  // Si el texto original ya no está donde se seleccionó, no se toca la página: queda copiar.
+  function warnTextChanged() {
+    const note = document.createElement("div");
+    note.className = "ct-error";
+    note.textContent = msg(
+      "errTextChanged",
+      "El texto de la página cambió. Copia el resultado y pégalo donde corresponda."
+    );
+    bodyEl.prepend(note);
+    replaceBtn.disabled = true;
+  }
+
+  // Encoge la selección para no reemplazar espacios ni el salto que la separa del párrafo vecino.
+  function trimSelection(sel) {
+    const { startContainer, startOffset, endContainer, endOffset } = sel.getRangeAt(0);
+    const shrink = (direction, edge) => {
+      for (let i = sel.toString().length; i > 0 && edge.test(sel.toString()); i--) {
+        sel.modify("extend", direction, "character");
+      }
+    };
+    sel.setBaseAndExtent(startContainer, startOffset, endContainer, endOffset);
+    shrink("backward", /\s$/);
+    sel.setBaseAndExtent(sel.focusNode, sel.focusOffset, startContainer, startOffset);
+    shrink("forward", /^\s/);
+  }
+
+  async function handleReplace() {
     if (!activeContext || !lastResult) return;
-    if (activeContext.kind === "input") {
-      const { el, start, end } = activeContext;
+    const { kind, el, range, text } = activeContext;
+    const result = lastResult;
+
+    if (kind === "input") {
+      let { start } = activeContext;
+      if (el.value.slice(start, start + text.length) !== text) {
+        start = el.value.indexOf(text);
+        if (start !== el.value.lastIndexOf(text)) start = -1;
+      }
       el.focus();
-      el.setRangeText(lastResult, start, end, "end");
-      el.dispatchEvent(new Event("input", { bubbles: true }));
+      if (start < 0 || el.getRootNode().activeElement !== el) {
+        warnTextChanged();
+        return;
+      }
+      el.setSelectionRange(start, start + text.length);
+      // execCommand, a diferencia de setRangeText, permite deshacer con Ctrl+Z.
+      if (!document.execCommand("insertText", false, result)) {
+        el.setRangeText(result, start, start + text.length, "end");
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+      }
       hidePanel();
       return;
     }
-    if (activeContext.kind === "contenteditable" && activeContext.range) {
+
+    if (kind === "contenteditable") {
       const sel = window.getSelection();
+      el.focus();
       sel.removeAllRanges();
-      sel.addRange(activeContext.range);
-      const inserted = document.execCommand("insertText", false, lastResult);
-      if (!inserted) {
-        activeContext.range.deleteContents();
-        activeContext.range.insertNode(document.createTextNode(lastResult));
+      sel.addRange(range);
+      if (sel.toString() !== text) {
+        warnTextChanged();
+        return;
       }
+      trimSelection(sel);
       hidePanel();
+      // Los editores con modelo propio (Slate) leen la selección en selectionchange y solo
+      // se enteran del cambio por beforeinput, que execCommand no emite.
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      const pending = el.dispatchEvent(
+        new InputEvent("beforeinput", {
+          inputType: "insertText",
+          data: result,
+          bubbles: true,
+          cancelable: true,
+          composed: true
+        })
+      );
+      if (pending && !document.execCommand("insertText", false, result)) {
+        const target = sel.getRangeAt(0);
+        target.deleteContents();
+        target.insertNode(document.createTextNode(result));
+      }
     }
   }
 

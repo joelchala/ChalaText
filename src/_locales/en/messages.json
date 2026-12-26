@@ -99,6 +99,14 @@
     "message": "Could not process text.",
     "description": "Generic error"
   },
+  "errTextChanged": {
+    "message": "The text on the page changed. Copy the result and paste it where it belongs.",
+    "description": "Replace warning"
+  },
+  "errReload": {
+    "message": "ChalaText was updated. Reload this page to keep using it.",
+    "description": "Tab opened before an update"
+  },
   "popupLocalLabel": {
     "message": "Chrome built-in AI",
     "description": "Local AI status label in popup"

@@ -14,7 +14,7 @@
 ## Mozilla Firefox (carga temporal)
 
 1. Abre `about:debugging#/runtime/this-firefox`.
-2. Haz clic en **Cargar complemento temporal…** y selecciona `store/paquetes/ChalaText_0.1.0.firefox.zip`.
+2. Haz clic en **Cargar complemento temporal…** y selecciona `store/paquetes/ChalaText_0.1.1.firefox.zip`.
 
 > Nota: En Firefox no existe la IA integrada de Chrome (Gemini Nano), por lo que ChalaText funcionará usando tu clave de API en la nube (Gemini u OpenAI) desde Opciones.
 

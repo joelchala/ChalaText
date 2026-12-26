@@ -7,8 +7,8 @@ Textos base para todas las tiendas. Lo propio de Chrome está en [ficha-chrome-w
 | Campo | Valor |
 |---|---|
 | Nombre | ChalaText — Corrector y Parafraseador IA |
-| Paquete (Edge) | `store/paquetes/ChalaText_0.1.0.edge.zip` |
-| Paquete (Opera) | `store/paquetes/ChalaText_0.1.0.chromium.zip` |
+| Paquete (Edge) | `store/paquetes/ChalaText_0.1.1.edge.zip` |
+| Paquete (Opera) | `store/paquetes/ChalaText_0.1.1.chromium.zip` |
 | Categoría | Productividad |
 | Idiomas | Español (predeterminado), inglés |
 | Precio | Gratis |
@@ -45,7 +45,7 @@ QUÉ NECESITAS (una de las dos)
 PRIVACIDAD
 • En modo local, el texto no sale de tu equipo.
 • En modo nube, el texto que seleccionas se envía directamente al proveedor que elegiste, y solo cuando ejecutas una acción.
-• En modo automático se intenta primero la IA local; si no está disponible y configuraste una clave, se usa la nube.
+• En modo automático se usa la IA local si ya está lista en tu equipo; si no, y configuraste una clave, se usa la nube.
 • Tu clave se guarda únicamente en este navegador. ChalaText no tiene servidores propios, cuentas, telemetría ni publicidad.
 
 LO QUE DEBES SABER
@@ -78,7 +78,7 @@ WHAT YOU NEED (one of these)
 PRIVACY
 • In local mode, your text never leaves your device.
 • In cloud mode, the text you select is sent directly to the provider you chose, and only when you run an action.
-• Automatic mode tries the local AI first; if it is not available and you set up a key, it uses the cloud.
+• Automatic mode uses the local AI if it is ready on your device; if not, and you set up a key, it uses the cloud.
 • Your key is stored only in this browser. ChalaText has no servers of its own, no accounts, no telemetry and no ads.
 
 GOOD TO KNOW

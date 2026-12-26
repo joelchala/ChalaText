@@ -4,7 +4,7 @@ Descripciones: [ficha-tienda.md](ficha-tienda.md). En Firefox no hay Gemini Nano
 
 | Campo | Valor |
 |---|---|
-| Paquete | `store/paquetes/ChalaText_0.1.0.firefox.zip` |
+| Paquete | `store/paquetes/ChalaText_0.1.1.firefox.zip` |
 | ID | `chalatext@chaladev.site` |
 | Slug | `chalatext` |
 | Versión mínima | Firefox 140 (primera con el consentimiento de datos integrado) |
@@ -28,7 +28,7 @@ Al pegar la descripción larga, añade al inicio de «QUÉ NECESITAS»: «En Fir
 
 ```
 Plain JavaScript: no third-party dependencies, no bundler, nothing minified or obfuscated. Every file in the package is copied verbatim from src/, except manifest.json, which tools/make-mv3.mjs adapts for Firefox (background.scripts and browser_specific_settings).
-Build: Node >= 22, "npm run build". Output: store/paquetes/ChalaText_0.1.0.firefox.zip.
+Build: Node >= 22, "npm run build". Output: store/paquetes/ChalaText_0.1.1.firefox.zip.
 
 Data transmission: the selected text and the user's own API key are sent only to the provider the user chose (generativelanguage.googleapis.com or api.openai.com), and only when the user clicks an action. This is declared as websiteContent, personalCommunications and authenticationInfo. There is no ChalaText server and no telemetry.
 

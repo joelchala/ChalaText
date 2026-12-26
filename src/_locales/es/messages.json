@@ -99,6 +99,14 @@
     "message": "No se pudo procesar el texto.",
     "description": "Error genérico"
   },
+  "errTextChanged": {
+    "message": "El texto de la página cambió. Copia el resultado y pégalo donde corresponda.",
+    "description": "Aviso al reemplazar"
+  },
+  "errReload": {
+    "message": "ChalaText se actualizó. Recarga esta página para seguir usándolo.",
+    "description": "Pestaña abierta antes de actualizar"
+  },
   "popupLocalLabel": {
     "message": "IA integrada de Chrome",
     "description": "Etiqueta estado IA local en popup"

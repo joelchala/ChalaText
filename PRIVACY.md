@@ -1,4 +1,4 @@
-# Política de Privacidad de ChalaText (v0.1.0)
+# Política de Privacidad de ChalaText (v0.1.1)
 
 *Última actualización: 26 de diciembre de 2026*
 
@@ -8,7 +8,7 @@ ChalaText es una extensión de navegador de código abierto (Manifest V3) public
 
 - **Modo local (IA integrada de Chrome / Gemini Nano):** todo el procesamiento ocurre en tu dispositivo. Ningún texto sale de tu navegador.
 - **Modo nube (tu clave de API):** únicamente cuando seleccionas texto y ejecutas una acción usando la nube, el fragmento seleccionado se envía directamente desde tu navegador a la API que hayas elegido (**Google Gemini** `generativelanguage.googleapis.com` u **OpenAI** `api.openai.com`) usando tu propia clave. Ese texto puede incluir contenido de la página o mensajes personales, según lo que selecciones.
-- **Modo automático:** intenta primero la IA local; si no está disponible y configuraste una clave, usa la nube. Para que ningún texto salga de tu equipo, elige **Solo local** en Configuración.
+- **Modo automático:** usa la IA local si ya está lista en tu equipo; si no lo está (por ejemplo, falta descargarla) y configuraste una clave, usa la nube. Para que ningún texto salga de tu equipo, elige **Solo local** en Configuración.
 - ChalaText **no cuenta con servidores propios**, telemetría, analíticas ni rastreadores.
 
 ## Almacenamiento local

@@ -13,7 +13,7 @@ Selecciona texto en cualquier página web (o dentro de campos editables como for
 ## Cómo funciona (Motor Híbrido)
 
 1. **Modo Local (IA integrada de Chrome — Gemini Nano):** si tu navegador dispone de las APIs integradas (`Proofreader`, `Rewriter` o `LanguageModel`), el texto se procesa 100% en tu equipo sin enviar nada a Internet.
-2. **Modo Nube (tu propia clave de API):** si la IA local no está disponible (por ejemplo, en Firefox o Chrome sin Gemini Nano) o si eliges **Solo nube**, puedes configurar tu clave de **Google Gemini** u **OpenAI** en **Configuración**.
+2. **Modo Nube (tu propia clave de API):** si la IA local no está lista (por ejemplo, en Firefox o en Chrome sin Gemini Nano descargado) o si eliges **Solo nube**, puedes configurar tu clave de **Google Gemini** u **OpenAI** en **Configuración**.
 
 ---
 
@@ -25,12 +25,13 @@ Selecciona texto en cualquier página web (o dentro de campos editables como for
    npm run build
    npm test
    ```
+   `npm run test:e2e` prueba el reemplazo de texto en Edge o Chrome sin ventana.
    Las imágenes de tienda se regeneran con `npm run assets` ([detalle](store/README-activos.md)).
 2. Abre `chrome://extensions` (o `edge://extensions`).
 3. Activa **Modo de desarrollador**.
 4. Haz clic en **Cargar descomprimida** y selecciona la carpeta `dist/build/ChalaText.chromium`.
 
-En **Firefox**, carga `store/paquetes/ChalaText_0.1.0.firefox.zip` desde `about:debugging#/runtime/this-firefox` (funciona únicamente con tu clave de API en la nube).
+En **Firefox**, carga `store/paquetes/ChalaText_0.1.1.firefox.zip` desde `about:debugging#/runtime/this-firefox` (funciona únicamente con tu clave de API en la nube).
 
 ---
 

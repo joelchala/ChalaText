@@ -4,7 +4,7 @@ Nombre, descripciones y notas de prueba: [ficha-tienda.md](ficha-tienda.md). Aqu
 
 > **Cupo:** al 14/12/2026 la cuenta admite 3 extensiones y están ocupadas (Chalablock, ChalaVPN y ChalaScrape). Hay que pedir otro aumento en el panel antes de crear este elemento.
 
-- **Paquete:** `store/paquetes/ChalaText_0.1.0.chromium.zip`
+- **Paquete:** `store/paquetes/ChalaText_0.1.1.chromium.zip`
 - **Categoría:** Herramientas · **Idioma:** Español
 - **Política de privacidad:** `https://github.com/joelchala/ChalaText/blob/main/PRIVACY.md` (requiere el repositorio público)
 
