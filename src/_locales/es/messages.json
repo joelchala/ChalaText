@@ -1,0 +1,218 @@
+{
+  "extName": {
+    "message": "ChalaText — Corrector y Parafraseador IA",
+    "description": "Nombre de la extensión"
+  },
+  "extShortName": {
+    "message": "ChalaText",
+    "description": "Nombre corto"
+  },
+  "extDescription": {
+    "message": "Corrige ortografía y parafrasea textos en cualquier web con Gemini Nano local o tu clave de API (Gemini / OpenAI).",
+    "description": "Descripción corta (<= 132 caracteres)"
+  },
+  "actionTitle": {
+    "message": "ChalaText — Corrector y Parafraseador",
+    "description": "Título del botón de la barra"
+  },
+  "appTagline": {
+    "message": "Híbrido · Local + Tu API",
+    "description": "Subtítulo del encabezado"
+  },
+  "menuParent": {
+    "message": "ChalaText",
+    "description": "Menú contextual raíz"
+  },
+  "actionCorrect": {
+    "message": "Corregir",
+    "description": "Acción corregir ortografía y gramática"
+  },
+  "actionFormal": {
+    "message": "Formal",
+    "description": "Tono formal"
+  },
+  "actionCasual": {
+    "message": "Informal",
+    "description": "Tono informal"
+  },
+  "actionShorter": {
+    "message": "Más corto",
+    "description": "Versión más corta"
+  },
+  "actionLonger": {
+    "message": "Más largo",
+    "description": "Versión más larga"
+  },
+  "btnCopy": {
+    "message": "Copiar",
+    "description": "Botón copiar resultado"
+  },
+  "btnCopied": {
+    "message": "¡Copiado!",
+    "description": "Confirmación al copiar"
+  },
+  "btnReplace": {
+    "message": "Reemplazar",
+    "description": "Botón reemplazar en campo editable"
+  },
+  "btnRetry": {
+    "message": "Reintentar",
+    "description": "Botón reintentar"
+  },
+  "btnClose": {
+    "message": "Cerrar",
+    "description": "Botón cerrar panel"
+  },
+  "openPanelAria": {
+    "message": "Abrir panel de ChalaText",
+    "description": "Etiqueta accesible del botón flotante"
+  },
+  "openOptionsBtn": {
+    "message": "Abrir configuración",
+    "description": "Botón para ir a opciones"
+  },
+  "badgeLocal": {
+    "message": "Local",
+    "description": "Insignia motor local"
+  },
+  "statusProcessing": {
+    "message": "Procesando…",
+    "description": "Estado de carga"
+  },
+  "statusDownloading": {
+    "message": "Descargando modelo local…",
+    "description": "Estado de descarga de Gemini Nano"
+  },
+  "errEmpty": {
+    "message": "El texto seleccionado está vacío.",
+    "description": "Error texto vacío"
+  },
+  "errLocalUnavailable": {
+    "message": "La IA local de Chrome no está disponible aquí. Cambia el motor a Automático o Nube en Configuración.",
+    "description": "Error IA local no disponible"
+  },
+  "errNoKey": {
+    "message": "Configura una clave de API o activa la IA integrada de Chrome",
+    "description": "Error sin clave configurada"
+  },
+  "errGeneric": {
+    "message": "No se pudo procesar el texto.",
+    "description": "Error genérico"
+  },
+  "popupLocalLabel": {
+    "message": "IA integrada de Chrome",
+    "description": "Etiqueta estado IA local en popup"
+  },
+  "popupCloudLabel": {
+    "message": "Motor en la nube",
+    "description": "Etiqueta estado nube en popup"
+  },
+  "popupFloatingToggle": {
+    "message": "Mostrar botón flotante al seleccionar",
+    "description": "Toggle botón flotante"
+  },
+  "popupConfigBtn": {
+    "message": "Configuración",
+    "description": "Botón configuración en popup"
+  },
+  "popupHelpText": {
+    "message": "Selecciona texto en cualquier página y usa el botón flotante o el menú contextual (clic derecho → ChalaText).",
+    "description": "Ayuda rápida del popup"
+  },
+  "statusAvailable": {
+    "message": "Disponible",
+    "description": "IA local disponible"
+  },
+  "statusDownloadNeeded": {
+    "message": "Requiere descarga",
+    "description": "IA local descargable"
+  },
+  "statusUnavailable": {
+    "message": "No disponible en este navegador",
+    "description": "IA local no disponible"
+  },
+  "statusNoKey": {
+    "message": "Sin clave",
+    "description": "Sin clave de API"
+  },
+  "optionsTitle": {
+    "message": "Configuración de ChalaText",
+    "description": "Título página de opciones"
+  },
+  "optionsSubtitle": {
+    "message": "Elige entre la IA local de Chrome (Gemini Nano) y tu propia clave de API en la nube.",
+    "description": "Subtítulo página de opciones"
+  },
+  "optEngineLabel": {
+    "message": "Modo de motor",
+    "description": "Etiqueta selector de motor"
+  },
+  "optEngineAuto": {
+    "message": "Automático (Local primero, nube como respaldo)",
+    "description": "Opción motor automático"
+  },
+  "optEngineLocal": {
+    "message": "Solo local (IA integrada de Chrome)",
+    "description": "Opción motor local"
+  },
+  "optEngineCloud": {
+    "message": "Solo nube (tu clave de API)",
+    "description": "Opción motor nube"
+  },
+  "optProviderLabel": {
+    "message": "Proveedor en la nube",
+    "description": "Etiqueta proveedor"
+  },
+  "optApiKeyLabel": {
+    "message": "Clave de API",
+    "description": "Etiqueta clave de API"
+  },
+  "optApiKeyNote": {
+    "message": "Se guarda solo de forma local en este navegador (chrome.storage.local).",
+    "description": "Nota de privacidad sobre la clave"
+  },
+  "optShowKey": {
+    "message": "Mostrar",
+    "description": "Botón mostrar clave"
+  },
+  "optHideKey": {
+    "message": "Ocultar",
+    "description": "Botón ocultar clave"
+  },
+  "optGeminiModelLabel": {
+    "message": "Modelo de Gemini",
+    "description": "Etiqueta modelo Gemini"
+  },
+  "optOpenaiModelLabel": {
+    "message": "Modelo de OpenAI",
+    "description": "Etiqueta modelo OpenAI"
+  },
+  "optOutLangLabel": {
+    "message": "Idioma de salida",
+    "description": "Etiqueta idioma de salida"
+  },
+  "optLangAuto": {
+    "message": "Automático (mismo idioma del texto)",
+    "description": "Opción idioma automático"
+  },
+  "optLangEs": {
+    "message": "Español (es)",
+    "description": "Opción español"
+  },
+  "optLangEn": {
+    "message": "Inglés (en)",
+    "description": "Opción inglés"
+  },
+  "optSaveBtn": {
+    "message": "Guardar cambios",
+    "description": "Botón guardar opciones"
+  },
+  "optTestBtn": {
+    "message": "Probar conexión",
+    "description": "Botón probar conexión"
+  },
+  "optSavedMsg": {
+    "message": "Configuración guardada.",
+    "description": "Confirmación guardado"
+  }
+}

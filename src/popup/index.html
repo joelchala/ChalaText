@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>ChalaText</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="popup-shell">
+      <header class="topbar">
+        <div class="brand">
+          <img src="../icons/icon32.png" width="28" height="28" alt="ChalaText" />
+          <div class="brand-meta">
+            <h1>ChalaText</h1>
+            <span class="tagline" data-i18n="appTagline">Híbrido · Local + Tu API</span>
+          </div>
+        </div>
+        <span class="status-pill" id="engineBadge">Auto</span>
+      </header>
+
+      <section class="card">
+        <div class="status-row">
+          <span class="status-label" data-i18n="popupLocalLabel">IA integrada de Chrome</span>
+          <span class="status-value" id="localStatus">…</span>
+        </div>
+        <div class="status-row">
+          <span class="status-label" data-i18n="popupCloudLabel">Motor en la nube</span>
+          <span class="status-value" id="cloudStatus">…</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <label class="toggle-row" for="toggleFloating">
+          <span data-i18n="popupFloatingToggle">Mostrar botón flotante al seleccionar</span>
+          <input type="checkbox" id="toggleFloating" />
+        </label>
+      </section>
+
+      <section class="card help-card">
+        <p class="help-text" data-i18n="popupHelpText">
+          Selecciona texto en cualquier página y usa el botón flotante o el menú contextual (clic derecho → ChalaText).
+        </p>
+        <button type="button" class="btn-primary" id="btnOpenOptions" data-i18n="popupConfigBtn">
+          Configuración
+        </button>
+      </section>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

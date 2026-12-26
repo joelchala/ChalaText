@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="optionsTitle">Configuración de ChalaText</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <img src="../icons/icon48.png" width="40" height="40" alt="ChalaText" />
+        <div>
+          <h1 data-i18n="optionsTitle">Configuración de ChalaText</h1>
+          <p class="subtitle" data-i18n="optionsSubtitle">
+            Elige entre la IA local de Chrome (Gemini Nano) y tu propia clave de API en la nube.
+          </p>
+        </div>
+      </header>
+
+      <form id="optionsForm" class="card">
+        <div class="field">
+          <label for="engine" data-i18n="optEngineLabel">Modo de motor</label>
+          <select id="engine" name="engine">
+            <option value="auto" data-i18n="optEngineAuto">Automático (Local primero, nube como respaldo)</option>
+            <option value="local" data-i18n="optEngineLocal">Solo local (IA integrada de Chrome)</option>
+            <option value="cloud" data-i18n="optEngineCloud">Solo nube (tu clave de API)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="provider" data-i18n="optProviderLabel">Proveedor en la nube</label>
+          <select id="provider" name="provider">
+            <option value="gemini">Google Gemini</option>
+            <option value="openai">OpenAI</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="apiKey" data-i18n="optApiKeyLabel">Clave de API</label>
+          <div class="input-row">
+            <input
+              type="password"
+              id="apiKey"
+              name="apiKey"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Pega tu clave de Gemini u OpenAI"
+            />
+            <button type="button" id="toggleKeyBtn" class="btn-secondary" data-i18n="optShowKey">
+              Mostrar
+            </button>
+          </div>
+          <small class="hint" data-i18n="optApiKeyNote">
+            Se guarda solo de forma local en este navegador (chrome.storage.local).
+          </small>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="geminiModel" data-i18n="optGeminiModelLabel">Modelo de Gemini</label>
+            <input type="text" id="geminiModel" name="geminiModel" placeholder="gemini-3.5-flash-lite" />
+          </div>
+          <div class="field">
+            <label for="openaiModel" data-i18n="optOpenaiModelLabel">Modelo de OpenAI</label>
+            <input type="text" id="openaiModel" name="openaiModel" placeholder="gpt-6-luna" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="outputLanguage" data-i18n="optOutLangLabel">Idioma de salida</label>
+          <select id="outputLanguage" name="outputLanguage">
+            <option value="auto" data-i18n="optLangAuto">Automático (mismo idioma del texto)</option>
+            <option value="es" data-i18n="optLangEs">Español (es)</option>
+            <option value="en" data-i18n="optLangEn">Inglés (en)</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn-primary" id="saveBtn" data-i18n="optSaveBtn">
+            Guardar cambios
+          </button>
+          <button type="button" class="btn-secondary" id="testBtn" data-i18n="optTestBtn">
+            Probar conexión
+          </button>
+        </div>
+
+        <div id="statusBox" class="status-box hidden" role="status"></div>
+      </form>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

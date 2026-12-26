@@ -1,0 +1,26 @@
+{
+  "name": "chalatext",
+  "version": "0.1.0",
+  "description": "Corrector y parafraseador de texto híbrido (Gemini Nano local y API en la nube) para cualquier página web (Manifest V3) - Suite Chala",
+  "type": "module",
+  "scripts": {
+    "icons": "node tools/generate-icons.mjs",
+    "assets": "node tools/generate-store-assets.mjs",
+    "test": "node tests/verify.mjs",
+    "build": "node tools/make-mv3.mjs",
+    "clean": "node -e \"import('node:fs').then(fs => { fs.rmSync('dist/build', { recursive: true, force: true }); fs.rmSync('store/paquetes', { recursive: true, force: true }); })\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joelchala/ChalaText.git"
+  },
+  "author": "Joel Rafael Chala García",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/joelchala/ChalaText/issues"
+  },
+  "homepage": "https://github.com/joelchala/ChalaText#readme",
+  "engines": {
+    "node": ">=22"
+  }
+}

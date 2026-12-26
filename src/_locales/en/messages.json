@@ -1,0 +1,218 @@
+{
+  "extName": {
+    "message": "ChalaText — AI Proofreader & Paraphraser",
+    "description": "Extension name"
+  },
+  "extShortName": {
+    "message": "ChalaText",
+    "description": "Short name"
+  },
+  "extDescription": {
+    "message": "Proofread and paraphrase text on any webpage using Chrome built-in Gemini Nano or your own Gemini / OpenAI API key.",
+    "description": "Short store description (<= 132 chars)"
+  },
+  "actionTitle": {
+    "message": "ChalaText — Proofread & Paraphrase",
+    "description": "Toolbar button title"
+  },
+  "appTagline": {
+    "message": "Hybrid · Local + Your API",
+    "description": "Header subtitle"
+  },
+  "menuParent": {
+    "message": "ChalaText",
+    "description": "Root context menu title"
+  },
+  "actionCorrect": {
+    "message": "Fix grammar",
+    "description": "Fix spelling and grammar action"
+  },
+  "actionFormal": {
+    "message": "Formal",
+    "description": "Formal tone"
+  },
+  "actionCasual": {
+    "message": "Casual",
+    "description": "Casual tone"
+  },
+  "actionShorter": {
+    "message": "Shorter",
+    "description": "Shorter version"
+  },
+  "actionLonger": {
+    "message": "Longer",
+    "description": "Longer version"
+  },
+  "btnCopy": {
+    "message": "Copy",
+    "description": "Copy result button"
+  },
+  "btnCopied": {
+    "message": "Copied!",
+    "description": "Copied confirmation"
+  },
+  "btnReplace": {
+    "message": "Replace",
+    "description": "Replace in editable field button"
+  },
+  "btnRetry": {
+    "message": "Retry",
+    "description": "Retry button"
+  },
+  "btnClose": {
+    "message": "Close",
+    "description": "Close panel button"
+  },
+  "openPanelAria": {
+    "message": "Open ChalaText panel",
+    "description": "Floating button aria label"
+  },
+  "openOptionsBtn": {
+    "message": "Open settings",
+    "description": "Open options button"
+  },
+  "badgeLocal": {
+    "message": "Local",
+    "description": "Local engine badge"
+  },
+  "statusProcessing": {
+    "message": "Processing…",
+    "description": "Loading status"
+  },
+  "statusDownloading": {
+    "message": "Downloading local model…",
+    "description": "Gemini Nano download status"
+  },
+  "errEmpty": {
+    "message": "Selected text is empty.",
+    "description": "Empty text error"
+  },
+  "errLocalUnavailable": {
+    "message": "Chrome built-in AI is unavailable here. Switch engine to Auto or Cloud in Settings.",
+    "description": "Local AI unavailable error"
+  },
+  "errNoKey": {
+    "message": "Set an API key or enable Chrome built-in AI",
+    "description": "Missing API key error"
+  },
+  "errGeneric": {
+    "message": "Could not process text.",
+    "description": "Generic error"
+  },
+  "popupLocalLabel": {
+    "message": "Chrome built-in AI",
+    "description": "Local AI status label in popup"
+  },
+  "popupCloudLabel": {
+    "message": "Cloud engine",
+    "description": "Cloud status label in popup"
+  },
+  "popupFloatingToggle": {
+    "message": "Show floating button on selection",
+    "description": "Floating button toggle"
+  },
+  "popupConfigBtn": {
+    "message": "Settings",
+    "description": "Settings button in popup"
+  },
+  "popupHelpText": {
+    "message": "Select text on any page and use the floating button or the context menu (right-click → ChalaText).",
+    "description": "Popup quick help"
+  },
+  "statusAvailable": {
+    "message": "Available",
+    "description": "Local AI available"
+  },
+  "statusDownloadNeeded": {
+    "message": "Download required",
+    "description": "Local AI downloadable"
+  },
+  "statusUnavailable": {
+    "message": "Not available in this browser",
+    "description": "Local AI unavailable"
+  },
+  "statusNoKey": {
+    "message": "No key",
+    "description": "No API key"
+  },
+  "optionsTitle": {
+    "message": "ChalaText Settings",
+    "description": "Options page title"
+  },
+  "optionsSubtitle": {
+    "message": "Choose between Chrome local AI (Gemini Nano) and your own cloud API key.",
+    "description": "Options page subtitle"
+  },
+  "optEngineLabel": {
+    "message": "Engine mode",
+    "description": "Engine mode label"
+  },
+  "optEngineAuto": {
+    "message": "Auto (Local first, cloud fallback)",
+    "description": "Auto engine option"
+  },
+  "optEngineLocal": {
+    "message": "Local only (Chrome built-in AI)",
+    "description": "Local only option"
+  },
+  "optEngineCloud": {
+    "message": "Cloud only (your API key)",
+    "description": "Cloud only option"
+  },
+  "optProviderLabel": {
+    "message": "Cloud provider",
+    "description": "Cloud provider label"
+  },
+  "optApiKeyLabel": {
+    "message": "API Key",
+    "description": "API key label"
+  },
+  "optApiKeyNote": {
+    "message": "Stored locally in this browser only (chrome.storage.local).",
+    "description": "Privacy note for API key"
+  },
+  "optShowKey": {
+    "message": "Show",
+    "description": "Show key button"
+  },
+  "optHideKey": {
+    "message": "Hide",
+    "description": "Hide key button"
+  },
+  "optGeminiModelLabel": {
+    "message": "Gemini model",
+    "description": "Gemini model label"
+  },
+  "optOpenaiModelLabel": {
+    "message": "OpenAI model",
+    "description": "OpenAI model label"
+  },
+  "optOutLangLabel": {
+    "message": "Output language",
+    "description": "Output language label"
+  },
+  "optLangAuto": {
+    "message": "Auto (keep input language)",
+    "description": "Auto language option"
+  },
+  "optLangEs": {
+    "message": "Spanish (es)",
+    "description": "Spanish option"
+  },
+  "optLangEn": {
+    "message": "English (en)",
+    "description": "English option"
+  },
+  "optSaveBtn": {
+    "message": "Save changes",
+    "description": "Save options button"
+  },
+  "optTestBtn": {
+    "message": "Test connection",
+    "description": "Test connection button"
+  },
+  "optSavedMsg": {
+    "message": "Settings saved.",
+    "description": "Saved confirmation"
+  }
+}
