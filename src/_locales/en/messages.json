@@ -8,7 +8,7 @@
     "description": "Short name"
   },
   "extDescription": {
-    "message": "Proofread and paraphrase text on any webpage using Chrome built-in Gemini Nano or your own Gemini / OpenAI API key.",
+    "message": "Proofread and paraphrase text on any webpage with your browser's built-in AI or your own Gemini / OpenAI API key.",
     "description": "Short store description (<= 132 chars)"
   },
   "actionTitle": {

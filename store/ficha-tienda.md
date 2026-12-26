@@ -20,8 +20,12 @@ Textos base para todas las tiendas. Lo propio de Chrome está en [ficha-chrome-w
 
 ## Descripción corta (≤ 132)
 
-- **es:** Corrige ortografía y parafrasea textos en cualquier web con Gemini Nano local o tu clave de API (Gemini / OpenAI).
-- **en:** Proofread and paraphrase text on any webpage using Chrome built-in Gemini Nano or your own Gemini / OpenAI API key.
+- **es:** Corrige ortografía y parafrasea textos en cualquier web con la IA integrada del navegador o tu clave de API (Gemini / OpenAI).
+- **en:** Proofread and paraphrase text on any webpage with your browser's built-in AI or your own Gemini / OpenAI API key.
+
+Edge rechaza las descripciones que nombran a otros navegadores: no menciones «Chrome» en estos textos.
+
+En Edge todavía no hay IA integrada para extensiones (comprobado en Edge 159). Al pegar la descripción larga, añade al inicio de «QUÉ NECESITAS»: «En Microsoft Edge necesitas una clave de API». En inglés: "On Microsoft Edge you need an API key."
 
 ## Descripción larga — Español
 
@@ -39,7 +43,7 @@ QUÉ HACE
 • Mantiene el idioma del texto, o responde en español o inglés si lo prefieres.
 
 QUÉ NECESITAS (una de las dos)
-• IA integrada del navegador (Gemini Nano): solo en equipos y versiones de Chrome compatibles. El texto se procesa en tu equipo.
+• IA integrada del navegador (Gemini Nano): solo en equipos y navegadores compatibles. El texto se procesa en tu equipo.
 • Tu propia clave de API de Google Gemini u OpenAI. El uso de esa clave se rige por los precios y límites de tu proveedor.
 
 PRIVACIDAD
@@ -72,7 +76,7 @@ WHAT IT DOES
 • Keeps the language of your text, or answers in Spanish or English if you prefer.
 
 WHAT YOU NEED (one of these)
-• The browser's built-in AI (Gemini Nano): only on compatible devices and Chrome versions. Text is processed on your device.
+• The browser's built-in AI (Gemini Nano): only on compatible devices and browsers. Text is processed on your device.
 • Your own Google Gemini or OpenAI API key. Usage of that key is subject to your provider's pricing and limits.
 
 PRIVACY

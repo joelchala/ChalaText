@@ -8,7 +8,7 @@
     "description": "Nombre corto"
   },
   "extDescription": {
-    "message": "Corrige ortografía y parafrasea textos en cualquier web con Gemini Nano local o tu clave de API (Gemini / OpenAI).",
+    "message": "Corrige ortografía y parafrasea textos en cualquier web con la IA integrada del navegador o tu clave de API (Gemini / OpenAI).",
     "description": "Descripción corta (<= 132 caracteres)"
   },
   "actionTitle": {
